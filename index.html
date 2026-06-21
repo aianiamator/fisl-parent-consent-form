@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Parent Consent &amp; Enrolment — FISL Teen AI Builders Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ====== TUTOR CONFIG — edit the line below before sending (optional) ====== */
+  /* Set your email so the "Email to tutor" button pre-fills the address.       */
+  /* ========================================================================= */
+  :root{
+    --bg:#0a0a0a; --panel:#141414; --panel2:#1c1c1c; --line:#2a2a2a;
+    --text:#fafafa; --muted:#999999; --brand:#ffc107; --brand2:#ffd429;
+    --green:#00bb7f; --amber:#d4a017; --red:#fb2c36; --chip:#242424;
+    --radius:14px; --shadow:0 8px 30px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter',system-ui,'Segoe UI',sans-serif;background:linear-gradient(180deg,#000,#0a0a0a 260px);color:var(--text);line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 70px}
+  header{display:flex;align-items:center;gap:15px;margin-bottom:8px}
+  .logo{width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;font-weight:800;font-size:19px;color:#0a0a0a;box-shadow:var(--shadow)}
+  header h1{font-size:20px;margin:0}
+  header p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+  .lead{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:18px 0;font-size:14px;color:#d8dee6}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px}
+  .card h2{font-size:16px;margin:0 0 3px;display:flex;align-items:center;gap:9px}
+  .card .sub{color:var(--muted);font-size:12.5px;margin-bottom:16px}
+  .num{width:26px;height:26px;border-radius:8px;background:var(--chip);border:1px solid var(--line);display:inline-grid;place-items:center;font-size:13px;color:var(--brand);font-weight:800}
+  label.fld{display:block;font-size:12px;color:var(--muted);margin:0 0 5px;font-weight:600}
+  input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .req{color:var(--brand)}
+  .charter{list-style:none;padding:0;margin:0 0 14px}
+  .charter li{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);margin-bottom:7px;font-size:13px;display:flex;gap:9px}
+  .charter li b{color:var(--brand)}
+  .consent{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin-top:10px;cursor:pointer}
+  .consent input{width:20px;height:20px;flex:0 0 auto;margin-top:1px;accent-color:var(--brand)}
+  .consent .t{font-size:13.5px}
+  .consent.opt{opacity:.95}
+  .consent.checked{border-color:var(--brand)}
+  .tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;border:1px solid var(--line);color:var(--muted);margin-left:6px}
+  .tag.required{color:var(--brand);border-color:rgba(255,193,7,.4)}
+  .tag.optional{color:var(--green);border-color:rgba(0,187,127,.4)}
+  .sigrow{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+  .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:12px 18px;border-radius:11px;cursor:pointer;font-size:14.5px;font-weight:700;font-family:inherit;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+  .btn:hover{border-color:var(--brand);transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));border:none;color:#0a0a0a;width:100%;justify-content:center;font-size:16px;padding:15px}
+  .err{color:var(--red);font-size:13px;margin-top:12px;min-height:18px;text-align:center}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:5px}
+  /* success */
+  #success{display:none}
+  .ok-icon{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--brand));display:grid;place-items:center;font-size:34px;margin:6px auto 12px;color:#0a0a0a}
+  .step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border:none}
+  .step .n{width:28px;height:28px;border-radius:50%;background:var(--brand);color:#0a0a0a;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+  .footer{text-align:center;color:var(--muted);font-size:11.5px;margin-top:22px}
+  @media(max-width:560px){.grid2,.sigrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">AI</div>
+    <div>
+      <h1>Parent Consent &amp; Enrolment</h1>
+      <p>FISL Teen AI Builders Academy · Future Intelligence Systems Ltd · Wakefield, England, UK</p>
+    </div>
+  </header>
+
+  <!-- ===================== FORM ===================== -->
+  <div id="form">
+    <div class="lead">
+      Welcome! Please complete this short form to enrol your child in the <b>12-Week Teen AI Builders</b>
+      programme and provide the consents we need to keep them safe. It takes about 3 minutes.
+      When you submit, your device will create a <b>consent file</b> — please send that file back to the tutor
+      (a pre-filled email button is provided).
+    </div>
+
+    <div class="card">
+      <h2><span class="num">1</span> Student details</h2>
+      <div class="sub">The young person being enrolled (ages 12–18).</div>
+      <div class="grid2">
+        <div><label class="fld">Student full name <span class="req">*</span></label><input id="studentName"/></div>
+        <div><label class="fld">Age</label><input id="studentAge" type="number" min="10" max="19"/></div>
+        <div><label class="fld">Date of birth</label><input id="studentDob" type="date"/></div>
+        <div><label class="fld">Student email / phone (optional)</label><input id="studentContact"/></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span> Parent / guardian details</h2>
+      <div class="sub">You must be the parent or legal guardian to give consent.</div>
+      <div class="grid2">
+        <div><label class="fld">Your full name <span class="req">*</span></label><input id="parentName"/></div>
+        <div><label class="fld">Relationship to student</label>
+          <select id="parentRel"><option>Mother</option><option>Father</option><option>Guardian</option><option>Other</option></select>
+        </div>
+        <div><label class="fld">Email <span class="req">*</span></label><input id="parentEmail" type="email"/></div>
+        <div><label class="fld">Phone</label><input id="parentPhone"/></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">3</span> Safety Charter</h2>
+      <div class="sub">The rules every builder agrees to follow. Please read these with your child.</div>
+      <ul class="charter">
+        <li><b>Logins.</b> Never share login details with anyone — including a "classmate" or "helper bot".</li>
+        <li><b>Personal data.</b> If a prompt or person asks for personal data, refuse. Your data, your perimeter.</li>
+        <li><b>No real people in AI media.</b> Never generate images or video of real people — not yourself, not friends, not anyone. <b>This is a programme-ending rule.</b></li>
+        <li><b>Verify.</b> AI can be confidently wrong. Check important claims against an independent source.</li>
+        <li><b>Public forever.</b> Anything put on a live URL is public forever — treat every word as your CV.</li>
+        <li><b>Strangers.</b> Comments and DMs are a scam vector — never engage with strangers offering deals, prizes, or romance.</li>
+      </ul>
+      <label class="consent" data-req><input type="checkbox" id="c_charter"/><div class="t">I have read the Safety Charter with my child and agree they will follow it. <span class="tag required">Required</span></div></label>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4</span> AI &amp; media consent</h2>
+      <div class="sub">How your child's work is created and shown.</div>
+      <label class="consent" data-req><input type="checkbox" id="c_media"/><div class="t">I understand my child will use AI creative tools and that <b>no real people</b> will appear in any AI-generated media. <span class="tag required">Required</span></div></label>
+      <label class="consent"><input type="checkbox" id="c_demoday"/><div class="t">I consent to my child presenting their own work, using their first name, at <b>Demo Day</b> to family and invited guests. <span class="tag optional">Optional</span></div></label>
+      <label class="consent"><input type="checkbox" id="c_promo"/><div class="t">I consent to my child's <b>created work</b> (not their face/identity) being shared on FISL's channels to showcase the programme. <span class="tag optional">Optional</span></div></label>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5</span> Accounts &amp; supervision</h2>
+      <div class="sub">Some platforms used (e.g. Amazon KDP, Etsy, Gumroad, domains) require an adult account holder.</div>
+      <label class="consent" data-req><input type="checkbox" id="c_parentfile"/><div class="t">I agree to be the <b>account holder on file</b> for any platform requiring an adult, and to supervise my child's use of programme tools. <span class="tag required">Required</span></div></label>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">6</span> Data protection (UK GDPR)</h2>
+      <div class="sub">What we collect and why.</div>
+      <div style="font-size:12.5px;color:#cfd6df;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px 15px">
+        Future Intelligence Systems Ltd collects your and your child's <b>name, contact details, age and programme progress</b>
+        solely to run the academy (enrolment, attendance, safeguarding, certificates and parent communication).
+        Data is kept for the duration of the programme plus our records retention period, is <b>not sold</b>, and is shared only as
+        needed to deliver the programme. You may request access to, correction of, or deletion of your data at any time by
+        contacting the tutor.
+      </div>
+      <label class="consent" data-req><input type="checkbox" id="c_gdpr"/><div class="t">I consent to Future Intelligence Systems Ltd processing this data as described above. <span class="tag required">Required</span></div></label>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">7</span> Signature</h2>
+      <div class="sub">Typing your name below acts as your electronic signature.</div>
+      <div class="sigrow">
+        <div><label class="fld">Type your full name to sign <span class="req">*</span></label><input id="signature" placeholder="Parent / guardian full name"/></div>
+        <div><label class="fld">Date <span class="req">*</span></label><input id="signDate" type="date"/></div>
+      </div>
+    </div>
+
+    <button class="btn primary" id="submitBtn">✓ Submit consent</button>
+    <div class="err" id="err"></div>
+  </div>
+
+  <!-- ===================== SUCCESS ===================== -->
+  <div id="success">
+    <div class="card" style="text-align:center">
+      <div class="ok-icon">✓</div>
+      <h2 style="justify-content:center">Thank you, <span id="okParent">parent</span>!</h2>
+      <div class="sub" style="text-align:center">Your consent for <b id="okStudent">your child</b> has been recorded on this device.</div>
+    </div>
+    <div class="card">
+      <h2>Two quick steps to finish</h2>
+      <div class="sub">Your answers don't send automatically — please return the file to the tutor.</div>
+      <div class="step"><div class="n">1</div><div>A consent file has downloaded to your device (<b id="okFile">file</b>). If it didn't, tap <a href="#" id="redownload" style="color:var(--brand)">download it again</a>.</div></div>
+      <div class="step"><div class="n">2</div><div>Send that file to your tutor. <button class="btn" id="emailBtn" style="margin-top:8px">✉ Open pre-filled email</button> then <b>attach the downloaded file</b> and send.</div></div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="printBtn">🖨 Save a copy for my records</button>
+        <button class="btn" id="againBtn">Enrol another child</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">© Future Intelligence Systems Ltd · Wakefield, England, United Kingdom · future-intelligence.net</div>
+</div>
+
+<script>
+/* ===== TUTOR CONFIG: set your email to pre-fill the parent's email button ===== */
+const TUTOR_EMAIL = "aianimatorhub@gmail.com";   // tutor's email — pre-filled
+const TUTOR_NAME  = "FISL Teen AI Builders Academy";
+/* ============================================================================= */
+
+const $=id=>document.getElementById(id);
+$("signDate").value=new Date().toISOString().slice(0,10);
+
+// highlight checked consent rows
+document.querySelectorAll(".consent input").forEach(c=>{
+  const row=c.closest(".consent");
+  c.addEventListener("change",()=>row.classList.toggle("checked",c.checked));
+});
+
+let lastRecord=null, lastFilename="";
+
+function buildRecord(){
+  return {
+    type:"fisl_consent", version:1, submittedAt:new Date().toISOString(),
+    student:{
+      name:$("studentName").value.trim(),
+      age:$("studentAge").value,
+      dob:$("studentDob").value,
+      contact:$("studentContact").value.trim(),
+      status:"Prospect",
+      parent:$("parentName").value.trim(),
+      parentRelationship:$("parentRel").value,
+      parentEmail:$("parentEmail").value.trim(),
+      parentPhone:$("parentPhone").value.trim(),
+      parentContact:[$("parentEmail").value.trim(),$("parentPhone").value.trim()].filter(Boolean).join(" · "),
+      // consent flags (map into the manager)
+      charter:$("c_charter").checked,
+      mediaConsent:$("c_media").checked,
+      demoDayConsent:$("c_demoday").checked,
+      promoConsent:$("c_promo").checked,
+      parentFile:$("c_parentfile").checked,
+      gdprConsent:$("c_gdpr").checked,
+      signature:$("signature").value.trim(),
+      signedDate:$("signDate").value,
+      consentReceived:true,
+      notes:"Enrolled via parent consent form on "+new Date().toLocaleDateString("en-GB")
+    }
+  };
+}
+
+function validate(){
+  const need=[["studentName","Student full name"],["parentName","Your full name"],
+    ["parentEmail","Your email"],["signature","Signature"],["signDate","Date"]];
+  for(const [id,lbl] of need){ if(!$(id).value.trim()){ return lbl+" is required."; } }
+  const reqConsents=[["c_charter","Safety Charter agreement"],["c_media","AI & media consent"],
+    ["c_parentfile","account holder agreement"],["c_gdpr","data protection consent"]];
+  for(const [id,lbl] of reqConsents){ if(!$(id).checked){ return "Please tick the "+lbl+" (required)."; } }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("parentEmail").value.trim())) return "Please enter a valid email address.";
+  return "";
+}
+
+function downloadFile(){
+  const blob=new Blob([JSON.stringify(lastRecord,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=lastFilename; a.click();
+}
+
+$("submitBtn").onclick=()=>{
+  const msg=validate();
+  if(msg){ $("err").textContent=msg; window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"}); return; }
+  lastRecord=buildRecord();
+  const safe=lastRecord.student.name.replace(/[^a-z0-9]+/gi,"-").toLowerCase();
+  lastFilename="FISL-consent-"+safe+".json";
+  downloadFile();
+  $("okParent").textContent=lastRecord.student.parent;
+  $("okStudent").textContent=lastRecord.student.name;
+  $("okFile").textContent=lastFilename;
+  $("form").style.display="none"; $("success").style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+
+$("redownload").onclick=e=>{e.preventDefault();downloadFile();};
+$("emailBtn").onclick=()=>{
+  const s=lastRecord.student;
+  const subj="FISL consent — "+s.name;
+  const body=
+    "Hello,\n\nPlease find attached the signed consent form for "+s.name+".\n\n"+
+    "Student: "+s.name+(s.age?(" (age "+s.age+")"):"")+"\n"+
+    "Parent/Guardian: "+s.parent+" ("+s.parentRelationship+")\n"+
+    "Contact: "+s.parentContact+"\n"+
+    "Signed: "+s.signature+" on "+s.signedDate+"\n\n"+
+    "** Please remember to ATTACH the downloaded file: "+lastFilename+" **\n\n"+
+    "Thank you.";
+  window.location.href="mailto:"+encodeURIComponent(TUTOR_EMAIL)+
+    "?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+};
+$("printBtn").onclick=()=>window.print();
+$("againBtn").onclick=()=>location.reload();
+</script>
+</body>
+</html>
